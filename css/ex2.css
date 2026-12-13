@@ -1,13 +1,26 @@
+
+/* =========================================
+   基本設定
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     padding: 0;
     margin: 0;
     font-size: 1.2rem;
     font-family: "Noto Serif TC", Georgia, serif;
     color: #f5efe6;
-    /* 深色遮罩 + 背景圖，圖片填滿整個畫面 */
+
     background:
         linear-gradient(rgba(133, 160, 235, 0.6), rgba(25, 18, 12, 0.85)),
         url("../images/q1.jpg") center / cover no-repeat fixed;
+}
+
+img {
+    max-width: 100%;
 }
 
 a {
@@ -20,7 +33,11 @@ a:hover {
     color: #49c8de;
 }
 
-/*header*/
+
+/* =========================================
+   HEADER
+========================================= */
+
 header {
     position: fixed;
     top: 0;
@@ -28,11 +45,18 @@ header {
     height: auto;
     z-index: 200000;
     background: rgba(53, 181, 193, 0.45);
-    backdrop-filter: blur(8px);              /* 毛玻璃導覽列 */
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid rgba(60, 169, 223, 0.6);
 }
 
-/*logo*/
+.menu {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+}
+
+/* LOGO */
+
 .logo {
     float: left;
     width: 90px;
@@ -44,7 +68,8 @@ header {
     margin: auto;
 }
 
-/*nav*/
+/* NAV */
+
 nav {
     float: right;
 }
@@ -59,17 +84,14 @@ nav a {
 
 nav a:hover {
     color: #d4af37;
-    border-bottom: 2px solid #d4af37;       /* 金色底線滑出 */
+    border-bottom: 2px solid #d4af37;
 }
 
-/*menu*/
-.menu {
-    width: 80%;
-    margin: auto;
-    overflow: hidden;
-}
 
-/*hero*/
+/* =========================================
+   HERO
+========================================= */
+
 .hero {
     position: relative;
     width: 100%;
@@ -83,12 +105,15 @@ nav a:hover {
     object-fit: cover;
 }
 
-/* 圖片上加一層漸層，讓文字更清楚 */
 .hero::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to right, rgba(25, 18, 12, 0.7), transparent);
+    background: linear-gradient(
+        to right,
+        rgba(25, 18, 12, 0.7),
+        transparent
+    );
 }
 
 .hero h1 {
@@ -99,8 +124,9 @@ nav a:hover {
     font-size: clamp(60px, 12vw, 150px);
     letter-spacing: 10px;
     color: #f5efe6;
-    text-shadow: 4px 4px 0 #8b3a1e,
-                 8px 8px 20px rgba(0, 0, 0, 0.6);
+    text-shadow:
+        4px 4px 0 #8b3a1e,
+        8px 8px 20px rgba(0, 0, 0, 0.6);
 }
 
 .hero p {
@@ -112,12 +138,15 @@ nav a:hover {
     letter-spacing: 4px;
 }
 
-/*section*/
+
+/* =========================================
+   SECTION
+========================================= */
+
 section {
     clear: both;
     width: 80%;
-    margin: auto;
-    margin-top: 60px;
+    margin: 60px auto 0;
 }
 
 section h1 {
@@ -137,13 +166,16 @@ section p {
     letter-spacing: 2px;
 }
 
-/*card*/
+
+/* =========================================
+   CARD
+========================================= */
+
 .card {
     display: inline-block;
     vertical-align: top;
     width: 23%;
     margin: 0.5%;
-    box-sizing: border-box;
     padding: 15px;
     text-align: center;
     cursor: pointer;
@@ -168,7 +200,7 @@ section p {
     width: 100%;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: 10px 10px 10px 10px;   /* 拱門形狀 */
+    border-radius: 10px;
     transition: transform 0.8s;
 }
 
@@ -176,12 +208,15 @@ section p {
     transform: rotate(-3deg) scale(1.06);
 }
 
-/*article*/
+
+/* =========================================
+   ARTICLE
+========================================= */
+
 article {
     width: 100%;
     height: 500px;
-    margin: auto;
-    margin-bottom: 60px;
+    margin: auto auto 60px;
     overflow: hidden;
     border: 1px solid rgba(212, 175, 55, 0.6);
     border-radius: 12px;
@@ -210,7 +245,6 @@ article:hover {
     width: 50%;
     height: 100%;
     padding: 4%;
-    box-sizing: border-box;
     background: rgba(25, 18, 12, 0.75);
     color: #f5efe6;
     text-align: left;
@@ -224,7 +258,7 @@ article:hover {
 }
 
 article:hover .a_right {
-    background: rgba(74, 140, 255, 0.85);      /* 滑過變暖金色調 */
+    background: rgba(74, 140, 255, 0.85);
 }
 
 .moreb {
@@ -250,7 +284,11 @@ article:hover .moreb {
     opacity: 1;
 }
 
-/*footer*/
+
+/* =========================================
+   FOOTER
+========================================= */
+
 footer {
     padding: 20px;
     text-align: center;
@@ -258,4 +296,275 @@ footer {
     letter-spacing: 2px;
     background: rgba(0, 0, 0, 0.35);
     border-top: 1px solid #d4af37;
+}
+
+
+/* =========================================
+   RWD 01：平板版
+   螢幕寬度 768px ~ 1199px
+========================================= */
+
+@media screen and (max-width: 1199px) {
+
+    /* 導覽列 */
+
+    .menu {
+        width: 90%;
+    }
+
+    .logo {
+        width: 75px;
+    }
+
+    nav a {
+        padding: 28px 20px;
+        letter-spacing: 2px;
+    }
+
+    /* Hero */
+
+    .hero {
+        height: 500px;
+    }
+
+    .hero h1 {
+        font-size: clamp(65px, 12vw, 120px);
+    }
+
+    .hero p {
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+
+    /* Section */
+
+    section {
+        width: 90%;
+    }
+
+    /* Card：兩欄排列 */
+
+    .card {
+        width: 48%;
+        margin: 0.5%;
+    }
+
+    /* Article */
+
+    article {
+        height: 400px;
+    }
+
+    .a_right {
+        padding: 3%;
+        line-height: 1.8rem;
+    }
+}
+
+
+/* =========================================
+   RWD 02：手機版
+   螢幕寬度 767px 以下
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+    /* BODY */
+
+    body {
+        font-size: 1rem;
+        background-attachment: scroll;
+    }
+
+    /* HEADER */
+
+    .menu {
+        width: 95%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        float: none;
+        width: 60px;
+    }
+
+    nav {
+        float: none;
+        display: flex;
+        align-items: center;
+    }
+
+    nav a {
+        padding: 20px 8px;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+
+    /* HERO */
+
+    .hero {
+        height: 420px;
+    }
+
+    .hero h1 {
+        top: 18%;
+        left: 7%;
+        font-size: clamp(55px, 16vw, 90px);
+        letter-spacing: 5px;
+    }
+
+    .hero p {
+        top: 52%;
+        left: 7%;
+        right: 7%;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        line-height: 1.8;
+    }
+
+    /* SECTION */
+
+    section {
+        width: 90%;
+        margin-top: 40px;
+    }
+
+    section h1 {
+        font-size: 1.4rem;
+        letter-spacing: 4px;
+        margin-bottom: 25px;
+    }
+
+    section h2 {
+        font-size: 1.2rem;
+    }
+
+    section p {
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+
+    /* CARD：單欄排列 */
+
+    .card {
+        display: block;
+        width: 100%;
+        margin: 0 0 20px;
+        padding: 15px;
+    }
+
+    .card img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+
+    .card:hover img {
+        transform: none;
+    }
+
+    /* ARTICLE：圖片與文字上下排列 */
+
+    article {
+        height: auto;
+        margin-bottom: 40px;
+    }
+
+    .a_left {
+        float: none;
+        width: 100%;
+        height: 260px;
+    }
+
+    .a_left img {
+        float: none;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .a_right {
+        float: none;
+        width: 100%;
+        height: auto;
+        min-height: 200px;
+        padding: 25px;
+        line-height: 1.8rem;
+    }
+
+    .a_right h2 {
+        margin-top: 0;
+    }
+
+    .a_right p {
+        font-size: 0.95rem;
+    }
+
+    /* 手機不依賴 Hover 才能看到 More */
+
+    .moreb {
+        opacity: 1;
+        padding: 18px 22px;
+        background: rgba(79, 36, 209, 0.9);
+    }
+
+    .moreb h3 {
+        font-size: 1rem;
+    }
+
+    /* FOOTER */
+
+    footer {
+        padding: 18px 10px;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+}
+
+
+/* =========================================
+   RWD 03：小型手機
+   螢幕寬度 380px 以下
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .logo {
+        width: 48px;
+    }
+
+    nav a {
+        padding: 18px 5px;
+        font-size: 0.7rem;
+        letter-spacing: 0;
+    }
+
+    .hero {
+        height: 350px;
+    }
+
+    .hero p {
+        font-size: 0.75rem;
+    }
+
+    section {
+        width: 92%;
+    }
+
+    section h1 {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+
+    .a_left {
+        height: 210px;
+    }
+
+    .a_right {
+        padding: 18px;
+    }
 }
